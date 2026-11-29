@@ -1387,6 +1387,27 @@ def main():
 
 
 
+    # MIXED_AE_EXPERIMENT_V1
+    from vibration.mixed_ae_ui import (
+        render_mixed_ae_analysis,
+        reset_mixed_ae_ui,
+    )
+
+    with st.expander(
+        "Normal1·2 혼합 AE 분석 · 최종 개발 후보",
+        expanded=False,
+    ):
+        mixed_upload = st.session_state.get("v3_upload")
+
+        if preview is None or mixed_upload is None:
+            reset_mixed_ae_ui()
+            st.info("유효한 MAT 파일을 업로드해 주세요.")
+        else:
+            render_mixed_ae_analysis(
+                mixed_upload.getvalue(),
+                rpm,
+            )
+
     # P3_PHYSICAL_EXPERIMENT_V1
     from vibration.physical_ui import (
         render_physical_analysis,
