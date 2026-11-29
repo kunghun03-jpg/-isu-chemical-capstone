@@ -1386,6 +1386,36 @@ def main():
             )
 
 
+
+    # P3_PHYSICAL_EXPERIMENT_V1
+    from vibration.physical_ui import (
+        render_physical_analysis,
+        reset_physical_ui,
+    )
+
+    with st.expander(
+        '물리적 진동 특징 분석 (P3) · 실험용',
+        expanded=False,
+    ):
+        st.caption(
+            '기존 AE 운영 판정과 독립적인 '
+            '물리적 진동 특징 기반 보조 분석입니다.'
+        )
+
+        p3_upload = st.session_state.get('v3_upload')
+
+        if preview is None or p3_upload is None:
+            reset_physical_ui()
+            st.info(
+                '유효한 MAT 파일을 업로드하면 '
+                'P3 분석을 실행할 수 있습니다.'
+            )
+        else:
+            render_physical_analysis(
+                p3_upload.getvalue(),
+                rpm,
+            )
+
     with st.expander('AE 입력·복원 Spectrum 상세 분석', expanded=False):
         if result is not None and preview is not None:
             try:
