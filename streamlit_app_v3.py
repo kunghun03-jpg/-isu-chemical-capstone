@@ -1387,6 +1387,25 @@ def main():
 
 
 
+    # FAULT_EVIDENCE_V1
+    from vibration.fault_evidence_ui import (
+        render_fault_evidence_analysis,
+        reset_fault_evidence_ui,
+    )
+
+    evidence_upload = st.session_state.get("v3_upload")
+
+    if evidence_upload is None:
+        reset_fault_evidence_ui()
+    else:
+        with st.expander(
+            "결함 주파수 및 물리적 분석 근거 (실험용)",
+            expanded=False,
+        ):
+            render_fault_evidence_analysis(
+                evidence_upload.getvalue()
+            )
+
     # MIXED_AE_EXPERIMENT_V1
     from vibration.mixed_ae_ui import (
         render_mixed_ae_analysis,
