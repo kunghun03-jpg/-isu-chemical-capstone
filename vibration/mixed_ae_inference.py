@@ -196,7 +196,7 @@ class MixedAEInference:
                 "저장 Q95 임계값 불일치"
             )
 
-    def predict_signals(self, signals, fs):
+    def predict_signals(self, signals, fs, *, include_reconstruction=False):
 
         spectra = ch3_log_spectra(
             signals,
@@ -250,7 +250,7 @@ class MixedAEInference:
             score > self.threshold
         )
 
-        return {
+        result = {
             "method": METHOD,
             "date": self.date,
             "rpm": self.rpm,
@@ -274,7 +274,21 @@ class MixedAEInference:
             "test_previously_examined": True,
         }
 
-    def predict_mat(self, source):
+        if include_reconstruction:
+            from vibration.preprocessing import frequency_bins
+
+            result["reconstruction"] = {
+                "frequency": frequency_bins(),
+                "input": batch.cpu().numpy()[:, 0, :].copy(),
+                "reconstruction": (
+                    reconstructed.cpu().numpy()[:, 0, :].copy()
+                ),
+                "scores": segment_scores.copy(),
+            }
+
+        return result
+
+    def predict_mat(self, source, *, include_reconstruction=False):
 
         try:
             if isinstance(source, bytes):
@@ -301,4 +315,5 @@ class MixedAEInference:
         return self.predict_signals(
             data["signals"],
             data["fs"],
+            include_reconstruction=include_reconstruction,
         )

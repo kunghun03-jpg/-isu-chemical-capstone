@@ -187,7 +187,8 @@ def verify_bundle(bundle_root=None):
 
 
 def predict_bundled_mixed_ae(
-    source, date, rpm, bundle_root=None
+    source, date, rpm, bundle_root=None,
+    *, include_reconstruction=False
 ):
 
     if date not in SUPPORTED_DATES:
@@ -247,7 +248,10 @@ def predict_bundled_mixed_ae(
                 "배포 임계값 일치 검증 실패"
             )
 
-        result = engine.predict_mat(source)
+        result = engine.predict_mat(
+            source,
+            include_reconstruction=include_reconstruction,
+        )
 
     result.update({
         "bundle_integrity_verified": True,
