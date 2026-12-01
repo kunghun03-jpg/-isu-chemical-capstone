@@ -780,6 +780,7 @@ def render_physical_summary(result):
 
 
 from vibration.final_fault_charts import render_fault_evidence_charts
+from vibration.final_pattern_flow import render_pattern_flow
 
 
 def analysis_page():
@@ -798,17 +799,17 @@ def analysis_page():
     if result is None:
         return
 
-    render_fault_evidence_charts(result)
+    render_pattern_flow(result)
 
     render_maintenance_advice(result)
+
+    with st.expander("결함 유형별 상세 그래프 비교"):
+
+        render_fault_evidence_charts(result)
 
     with st.expander("AI 판정 및 전체 물리적 근거 상세"):
 
         render_explanation(result)
-
-    with st.expander("AE 입력·복원 스펙트럼"):
-
-        render_ae_chart(result)
 
     render_signal_details(result)
 
